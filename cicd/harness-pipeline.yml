@@ -1,0 +1,22 @@
+pipeline:
+  name: enterprise-chatbot-backend
+  identifier: enterprise_chatbot_backend
+  projectIdentifier: default_project
+  orgIdentifier: default
+  stages:
+    - stage:
+        name: BuildAndDeploy
+        identifier: BuildAndDeploy
+        type: CI
+        spec:
+          execution:
+            steps:
+              - step:
+                  type: Run
+                  name: Build backend image
+                  identifier: BuildBackendImage
+                  spec:
+                    shell: Sh
+                    command: |
+                      cd backend
+                      docker build -t enterprise-chatbot-backend:latest .
